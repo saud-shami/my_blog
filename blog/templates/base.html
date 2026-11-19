@@ -1,0 +1,23 @@
+{% load static %}
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Python وDjango والتجارب والمشاريع البرمجية.">
+  <title>{% block title %}رحلتي مع بايثون{%endblock %}</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+  <body>
+    <header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="{% url 'home' %}"><span class="brand-mark">م</span><span>مدونتي</span></a>
+    <nav><a href="{% url 'home' %}">الرئيسية</a><a href="{% url 'home' %}#articles">التدوينات</a></nav>
+  </div>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<footer class="footer"><div class="container">مدوّنة — دفتر شخصي أوثّق فيه رحلتي في تعلّم Python وDjango <span>© {% now "Y" %}</span></div></footer>
+  
+    
+  </body>
+</html>

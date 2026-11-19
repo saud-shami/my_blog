@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }}  مدوّنة شخصية{% endblock %}
+{% block content %}
+<div class="container article-container">
+  <a class="back-link" href="{% url 'home' %}">→ العودة إلى المدونات</a>
+  <article class="article">
+    <div class="article-meta">{% if post.category %}<span>{{ post.category.name }}</span>{% endif %}<time>{{ post.created_at|date:"Y/m/d" }}</time></div>
+    <h1>{{ post.title }}</h1><p class="article-summary">{{ post.summary }}</p>
+    {% if post.image %}<img class="article-cover" src="{{ post.image.url }}" alt="{{ post.title }}">{% endif %}
+    <div class="article-content">{{ post.content|linebreaks }}</div>
+  </article>
+  <section class="comments" id="comments">
+    <div class="section-heading"><div><span class="eyebrow">اترك تعليقًا أو سؤالًا</span><h2>التعليقات ({{ comments|length }})</h2></div></div>
+    {% if messages %}{% for message in messages %}<div class="success-message">{{ message }}</div>{% endfor %}{% endif %}
+    <form method="post" class="comment-form">{% csrf_token %}
+      {{ form.non_field_errors }}
+      <div class="field"><label for="{{ form.name.id_for_label }}">الاسم</label>{{ form.name }}{{ form.name.errors }}</div>
+      <div class="field"><label for="{{ form.body.id_for_label }}">تعليقك أو سؤالك</label>{{ form.body }}{{ form.body.errors }}</div>
+      <button class="primary-button" type="submit">إرسال التعليق</button>
+    </form>
+    <div class="comment-list">
+      {% for comment in comments %}
+      <div class="comment"><div class="avatar">{{ comment.name|first }}</div><div><strong>{{ comment.name }}</strong><time>{{ comment.created_at|date:"Y/m/d - H:i" }}</time><p>{{ comment.body|linebreaksbr }}</p></div></div>
+      {% empty %}<p class="muted">لا توجد تعليقات حتى الآن. كن أول من يشارك بسؤال أو ملاحظة.</p>{% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

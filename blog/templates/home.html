@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %} مدوّنة شخصية{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-inner">
+    <h1>كل رحلة برمجية تبدأ <em>بخطوة.</em></h1>
+    <p>هنا أوثّق ما أتعلمه في Python وDjango، وأشارك التطبيقات الصغيرة والتجارب والأخطاء التي تعلّمت منها.</p>
+    <form class="search" method="get" action="{% url 'home' %}">
+      <span class="search-icon">⌕</span>
+      <input type="search" name="q" value="{{ query }}" placeholder="ابحث عن درس أو تجربة أو مشروع..." aria-label="ابحث داخل المدونة">
+      {% if active_category %}<input type="hidden" name="category" value="{{ active_category }}">{% endif %}
+      <button type="submit">بحث</button>
+    </form>
+  </div>
+</section>
+<section class="container content-section" id="articles">
+  <div class="section-heading"><h2>أحدث تدويناتي</h2></div>
+  <div class="chips">
+    <a class="chip {% if not active_category %}active{% endif %}" href="{% url 'home' %}">الكل</a>
+    {% for category in categories %}<a class="chip {% if active_category == category.slug %}active{% endif %}" href="?category={{ category.slug }}">{{ category.name }}</a>{% endfor %}
+  </div>
+  {% if query %}<p class="search-note">نتائج البحث عن: <strong>{{ query }}</strong> <a href="{% url 'home' %}">مسح البحث</a></p>{% endif %}
+  <div class="post-grid">
+    {% for post in object_list %}
+    <article class="post-card">
+      <a class="post-image" href="{{ post.get_absolute_url }}">
+        {% if post.image %}<img src="{{ post.image.url }}" alt="{{ post.title }}">{% else %}<div class="image-placeholder"><span>مدوّنة</span></div>{% endif %}
+      </a>
+      <div class="post-body">
+        <div class="meta">{% if post.category %}<span>{{ post.category.name }}</span>{% endif %}<time>{{ post.created_at|date:"Y/m/d" }}</time></div>
+        <h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+        <p>{{ post.summary|truncatechars:135 }}</p>
+        <a class="read-more" href="{{ post.get_absolute_url }}">اقرأ التدوينة <span>←</span></a>
+      </div>
+    </article>
+    {% empty %}
+      <div class="empty-state"><span>✦</span><h3>لم أضف تدوينات بعد</h3></div>
+    {% endfor %}
+  </div>
+</section>                          
+{% endblock %}
