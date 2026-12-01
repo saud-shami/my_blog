@@ -7,7 +7,7 @@
     <p>هنا أوثّق ما أتعلمه في Python وDjango، وأشارك التطبيقات الصغيرة والتجارب والأخطاء التي تعلّمت منها.</p>
     <form class="search" method="get" action="{% url 'home' %}">
       <span class="search-icon">⌕</span>
-      <input type="search" name="q" value="{{ query }}" placeholder="ابحث عن درس أو تجربة أو مشروع..." aria-label="ابحث داخل المدونة">
+      <input type="search" name="q" value="{{ request.GET.q }}" placeholder="ابحث عن درس أو تجربة أو مشروع..." aria-label="ابحث داخل المدونة">
       {% if active_category %}<input type="hidden" name="category" value="{{ active_category }}">{% endif %}
       <button type="submit">بحث</button>
     </form>

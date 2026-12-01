@@ -5,11 +5,21 @@ from .forms import CommentForm
 
 class PostList(ListView):
     model = Post
+    queryset = Post.objects.filter(is_published=True)
     template_name = 'home.html'
+    def get_queryset(self):
+        posts = super().get_queryset()
+        search_term = self.request.GET.get("q", "").strip()
+
+        if search_term:
+            posts = posts.filter(title__icontains=search_term)
+
+        return posts    
     
 
 class PostDetail(DetailView):
     model = Post
+    queryset = Post.objects.filter(is_published=True)
     template_name = 'post_detail.html'
 
     def get_context_data(self, **kwargs):

@@ -9,6 +9,7 @@ class Post(models.Model):
     content = models.TextField("محتوى التدوينة")
     image = models.ImageField("الصورة الرئيسية", upload_to="blog_images/", blank=True, null=True)
     created_at = models.DateTimeField("تاريخ النشر", auto_now_add=True)
+    is_published = models.BooleanField("منشور", default=False)
                 
 
     class Meta:
